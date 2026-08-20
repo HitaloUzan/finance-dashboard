@@ -116,8 +116,12 @@ curl "http://localhost:8080/churn?contract=Month-to-month"
 
 ## 6. Live deploy
 
-Not deployed yet. `Dockerfile` and `deploy/cloudrun.yaml` are ready; local Docker is the
-current verification path.
+**Live demo: _pending — deploying via Render, link goes here once the first deploy finishes_.**
+
+Deployed via [Render](https://render.com) using `render.yaml` (Docker runtime, free
+plan, `/health` as the health-check path) — connect the GitHub repo on Render as a
+Blueprint and it builds straight from the existing `Dockerfile`, no extra config.
+`deploy/cloudrun.yaml` is also kept as a Cloud Run alternative, not currently used.
 
 ## 7. Limitations and next steps
 
