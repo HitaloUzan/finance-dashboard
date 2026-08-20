@@ -1,0 +1,16 @@
+.venv/
+.git/
+.github/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+tests/
+docs/
+data/processed/
+*.duckdb
+.env
+.gitignore
+.dockerignore
+README.md
+requirements-dev.txt

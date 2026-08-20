@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORLA Varejo — Painel Financeiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-row">
+      <div class="brand-mark">O</div>
+      <div>
+        <div class="brand-name">ORLA Varejo</div>
+        <div class="brand-sub">Painel Financeiro</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">Análise</div>
+      <button class="nav-item active" data-page="dre"><span class="ic">▤</span>DRE</button>
+      <button class="nav-item" data-page="metas"><span class="ic">◎</span>Metas</button>
+      <button class="nav-item" data-page="produtos"><span class="ic">▥</span>Produtos</button>
+      <button class="nav-item" data-page="churn"><span class="ic">◇</span>Churn por Classe</button>
+    </nav>
+
+    <div class="data-box">
+      <h4>Fonte de dados</h4>
+      <div class="file-row">
+        <span class="dot" id="dotSales"></span>
+        <div class="file-info">
+          <div class="ft">Vendas (Superstore)</div>
+          <div class="fs" id="nameSales">carregando…</div>
+        </div>
+      </div>
+      <div class="file-row">
+        <span class="dot" id="dotChurn"></span>
+        <div class="file-info">
+          <div class="ft">Clientes (Churn)</div>
+          <div class="fs" id="nameChurn">carregando…</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <button class="menu-toggle" id="menuToggle">☰ Menu</button>
+        <h1 id="pageTitle">DRE</h1>
+        <p id="pageSubtitle">Demonstração de resultado, derivada de Sales / Profit / Discount</p>
+      </div>
+      <div class="filters" id="filterBar"></div>
+    </header>
+
+    <div class="page-content">
+
+      <section class="page active" id="page-dre">
+        <div id="dreLoading" class="loading-state">Carregando…</div>
+        <div id="dreContent" style="display:none">
+          <div class="kpi-row" id="dreKpis"></div>
+          <div class="grid2">
+            <div class="card"><div class="card-head"><h3>Cascata do resultado</h3><span class="note">período filtrado</span></div><div id="chartWaterfall" class="chart" style="height:320px"></div></div>
+            <div class="card"><div class="card-head"><h3>Receita e lucro por mês</h3></div><div id="chartTrend" class="chart" style="height:320px"></div></div>
+          </div>
+          <div class="card grid-full">
+            <div class="card-head"><h3>DRE por categoria</h3><span class="note">custo implícito = receita − lucro</span></div>
+            <div class="table-wrap"><table id="tblDreCat"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-metas">
+        <div id="metasLoading" class="loading-state">Carregando…</div>
+        <div id="metasContent" style="display:none">
+          <div class="goal-controls">
+            <div class="field"><label for="growthInput">Meta de crescimento (mês a mês)</label><input type="number" id="growthInput" value="8" min="-50" max="100" step="1"></div>
+            <div class="expl">Meta do mês = receita real do mês anterior × (1 + este %). Ajuste para simular metas mais ou menos agressivas.</div>
+          </div>
+          <div class="kpi-row" id="metasKpis"></div>
+          <div class="card grid-full"><div class="card-head"><h3>Receita real vs. meta por mês</h3></div><div id="chartMetas" class="chart" style="height:320px"></div></div>
+          <div class="card grid-full">
+            <div class="card-head"><h3>Atingimento por mês</h3></div>
+            <div class="table-wrap"><table id="tblMetas"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-produtos">
+        <div id="prodLoading" class="loading-state">Carregando…</div>
+        <div id="prodContent" style="display:none">
+          <div class="kpi-row" id="prodKpis"></div>
+          <div class="grid2">
+            <div class="card"><div class="card-head"><h3>Top 10 produtos por receita</h3></div><div id="chartTopProd" class="chart" style="height:360px"></div></div>
+            <div class="card"><div class="card-head"><h3>Receita por categoria e subcategoria</h3></div><div id="chartTreemap" class="chart" style="height:360px"></div></div>
+          </div>
+          <div class="card grid-full"><div class="card-head"><h3>Curva de Pareto</h3><span class="note">% acumulado da receita por produto</span></div><div id="chartPareto" class="chart" style="height:300px"></div></div>
+          <div class="card grid-full">
+            <div class="card-head"><h3>Ranking completo</h3></div>
+            <div class="table-wrap"><table id="tblProdutos"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-churn">
+        <div id="churnLoading" class="loading-state">Carregando…</div>
+        <div id="churnContent" style="display:none">
+          <div class="kpi-row" id="churnKpis"></div>
+          <div class="grid2">
+            <div class="card"><div class="card-head"><h3>Base de clientes por classe de contrato</h3></div><div id="chartChurnDonut" class="chart" style="height:320px"></div></div>
+            <div class="card"><div class="card-head"><h3>Taxa de churn por classe</h3></div><div id="chartChurnClass" class="chart" style="height:320px"></div></div>
+          </div>
+          <div class="card grid-full"><div class="card-head"><h3>Taxa de churn por faixa de permanência (tenure)</h3></div><div id="chartChurnTenure" class="chart" style="height:300px"></div></div>
+          <div class="card grid-full">
+            <div class="card-head"><h3>Detalhamento por classe</h3></div>
+            <div class="table-wrap"><table id="tblChurn"></table></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
