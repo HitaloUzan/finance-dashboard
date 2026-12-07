@@ -9,6 +9,10 @@ of an uploaded file. Part of a 5-project portfolio; see
 [Project 3 (retail-forecast)](https://github.com/HitaloUzan/retail-forecast), and
 [Project 4 (churn-mlops)](https://github.com/HitaloUzan/churn-mlops) for the rest.
 
+| DRE | Churn por Classe |
+|---|---|
+| ![DRE page](docs/figures/dashboard_dre.png) | ![Churn page](docs/figures/dashboard_churn.png) |
+
 ## 1. Business problem
 
 A retail operations team needs four different views into the same underlying data
@@ -116,9 +120,8 @@ curl "http://localhost:8080/churn?contract=Month-to-month"
 
 ## 6. Live deploy
 
-**Live demo: _pending — deploying via Render, link goes here once the first deploy finishes_.**
-
-Deployed via [Render](https://render.com) using `render.yaml` (Docker runtime, free
+Not deployed yet. The repo is ready for a one-click deploy on [Render](https://render.com)
+using `render.yaml` (Docker runtime, free
 plan, `/health` as the health-check path) — connect the GitHub repo on Render as a
 Blueprint and it builds straight from the existing `Dockerfile`, no extra config.
 `deploy/cloudrun.yaml` is also kept as a Cloud Run alternative, not currently used.
